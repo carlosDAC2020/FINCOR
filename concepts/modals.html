@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modales con Bootstrap - FINCOR</title>
+<!-- 1. CDN de Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- 2. Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<!-- 3. Nuestros Estilos Personalizados -->
+<style>
+    /* --- Configuración Global y Fondo --- */
+    body {
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(135deg, #0D3262 0%, #021021 100%);
+        background-attachment: fixed;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        gap: 20px;
+    }
+
+    /* --- ESTILOS PARA SOBREESCRIBIR BOOTSTRAP Y MANTENER NUESTRO DISEÑO --- */
+
+    /* Botones de activación */
+    .btn-custom-primary {
+        background-color: #00529B;
+        border-color: #00529B;
+        color: white;
+        padding: 12px 25px;
+        font-weight: 600;
+    }
+    .btn-custom-secondary {
+        background: rgba(255, 255, 255, 0.1);
+        color: #E0E0E0;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        padding: 12px 25px;
+        font-weight: 600;
+    }
+    .btn:hover {
+        transform: translateY(-2px);
+    }
+
+    /* El Modal (el corazón del efecto) */
+    .modal-content {
+        background: rgba(30, 50, 80, 0.75); /* Un poco más opaco para legibilidad */
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 20px;
+        color: #E0E0E0;
+    }
+    
+    .modal-header {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .modal-header .btn-close {
+        /* Hace que la 'X' de Bootstrap sea blanca */
+        filter: invert(1) grayscale(100%) brightness(200%);
+    }
+
+    /* Formularios dentro del modal */
+    .form-control, .form-control:focus {
+        background-color: rgba(0, 0, 0, 0.25);
+        border-color: rgba(255, 255, 255, 0.1);
+        color: white;
+    }
+    .form-control::placeholder {
+        color: #B0C4DE;
+    }
+    .form-label {
+         color: #B0C4DE;
+    }
+
+    /* Estilos para el modal de detalles */
+    .detail-key {
+        font-weight: 600;
+        color: #B0C4DE;
+    }
+    .detail-value a {
+        color: #00BFFF;
+        text-decoration: none;
+    }
+</style>
+</head>
+<body>
+    <!-- Botones que activan los modales usando atributos de Bootstrap -->
+<button type="button" class="btn btn-custom-primary" data-bs-toggle="modal" data-bs-target="#detailsModal">
+    Ver Detalles de Oportunidad
+</button>
+<button type="button" class="btn btn-custom-secondary" data-bs-toggle="modal" data-bs-target="#createModal">
+    Crear Nuevo Proyecto
+</button>
+
+<!-- ======== MODAL 1: DETALLES DE OPORTUNIDAD (Con Bootstrap) ======== -->
+<div class="modal fade" id="detailsModal" tabindex="-1" aria-labelledby="detailsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg"> <!-- Usamos modal-lg para más espacio -->
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="detailsModalLabel">Detalles de la Oportunidad</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="container-fluid">
+                    <div class="row mb-3">
+                        <div class="col-sm-4 text-sm-end detail-key">Fecha Límite:</div>
+                        <div class="col-sm-8 detail-value">2024-09-15</div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-sm-4 text-sm-end detail-key">Tipo de Financiación:</div>
+                        <div class="col-sm-8 detail-value">Grant</div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-sm-4 text-sm-end detail-key">URL:</div>
+                        <div class="col-sm-8 detail-value text-break"><a href="#" target="_blank">https://cmt3.research.microsoft.com/CCAI...</a></div>
+                    </div>
+                    <hr style="border-color: rgba(255,255,255,0.2);">
+                    <div class="row mb-2">
+                        <div class="col-12 detail-key">Descripción:</div>
+                        <div class="col-12 detail-value mt-1">Climate Change AI Innovation Grants 2024. Up to USD 150K per project...</div>
+                    </div>
+                    <div class="row mt-3">
+                        <div class="col-12 detail-key">Requisitos Principales:</div>
+                        <div class="col-12 detail-value mt-1">
+                            <ul>
+                                <li>Principal Investigator affiliation with an accredited university.</li>
+                                <li>Project must address key issues related to climate change.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ======== MODAL 2: CREACIÓN DE PROYECTO (Con Bootstrap) ======== -->
+<div class="modal fade" id="createModal" tabindex="-1" aria-labelledby="createModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="createModalLabel">Crear Nuevo Proyecto</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="mb-3">
+                        <label for="project-title" class="form-label">Título del Proyecto</label>
+                        <input type="text" class="form-control" id="project-title" placeholder="Ej: Vigilancia de Fondos para IA">
+                    </div>
+                    <div class="mb-3">
+                        <label for="project-description" class="form-label">Descripción</label>
+                        <textarea class="form-control" id="project-description" rows="4" placeholder="Describe el objetivo principal de tu proyecto..."></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="project-keywords" class="form-label">Palabras Clave (separadas por coma)</label>
+                        <input type="text" class="form-control" id="project-keywords" placeholder="IA, financiamiento, investigación...">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer border-0">
+                <button type="button" class="btn btn-custom-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-custom-primary">Guardar Proyecto</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 4. CDN de Bootstrap JS (siempre al final del body) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
