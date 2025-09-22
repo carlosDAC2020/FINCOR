@@ -52,32 +52,134 @@
         <h1>Dashboard de Proyectos</h1>
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
             <p style="color: #B0C4DE;">Hola, Bienvenido de vuelta. Aquí están tus proyectos activos.</p>
-            <button class="btn btn-primary">+ Nuevo Proyecto</button>
+            <button class="btn btn-primary" data-modal-target="#create-modal">+ Nuevo Proyecto</button>
         </div>
         
         <h2>Mis Proyectos</h2>
         <div class="component-grid">
-            <!-- Estas serían las tarjetas de proyectos que llevan al detalle -->
-            <div class="glass-container opportunity-card">
-                <h3>Vigilancia de Fondos para IA</h3>
-                <p class="description">15 oportunidades encontradas. Última búsqueda: ayer.</p>
-                <div class="card-footer">
-                  <span class="tag">Activo</span>
-                  <a href="#" class="link">Gestionar &rarr;</a>
+            <a href="./research.html">
+                <div class="glass-container opportunity-card">
+                    <h3>Vigilancia de Fondos para IA</h3>
+                    <p class="description">15 oportunidades encontradas. Última búsqueda: ayer.</p>
+                    <div class="card-footer">
+                    <span class="tag">Activo</span>
+                    <a href="#" class="link">Gestionar &rarr;</a>
+                    </div>
                 </div>
-            </div>
-             <div class="glass-container opportunity-card">
-                <h3>Desarrollo de Software Cuántico</h3>
-                <p class="description">3 oportunidades encontradas. Última búsqueda: hace una semana.</p>
-                <div class="card-footer">
-                  <span class="tag">En Pausa</span>
-                  <a href="#" class="link">Gestionar &rarr;</a>
+            </a>
+            <a href="./research.html">
+                <div class="glass-container opportunity-card">
+                    <h3>Vigilancia de Fondos para IA</h3>
+                    <p class="description">15 oportunidades encontradas. Última búsqueda: ayer.</p>
+                    <div class="card-footer">
+                    <span class="tag">Activo</span>
+                    <a href="#" class="link">Gestionar &rarr;</a>
+                    </div>
                 </div>
-            </div>
-
-        </div>
+            </a>
+            <a href="./research.html">
+                <div class="glass-container opportunity-card">
+                    <h3>Vigilancia de Fondos para IA</h3>
+                    <p class="description">15 oportunidades encontradas. Última búsqueda: ayer.</p>
+                    <div class="card-footer">
+                    <span class="tag">Activo</span>
+                    <a href="#" class="link">Gestionar &rarr;</a>
+                    </div>
+                </div>
+            </a>
+            <a href="./research.html">
+                <div class="glass-container opportunity-card">
+                    <h3>Vigilancia de Fondos para IA</h3>
+                    <p class="description">15 oportunidades encontradas. Última búsqueda: ayer.</p>
+                    <div class="card-footer">
+                    <span class="tag">Activo</span>
+                    <a href="#" class="link">Gestionar &rarr;</a>
+                    </div>
+                </div>
+            </a>
+            <a href="./research.html">
+                <div class="glass-container opportunity-card">
+                    <h3>Vigilancia de Fondos para IA</h3>
+                    <p class="description">15 oportunidades encontradas. Última búsqueda: ayer.</p>
+                    <div class="card-footer">
+                    <span class="tag">Activo</span>
+                    <a href="#" class="link">Gestionar &rarr;</a>
+                    </div>
+                </div>
+            </a>
+          
+        </div> <!-- FIN del component-grid -->
     </main>
-</div>
 
+    <!-- ======== MODAL 2: CREACIÓN DE PROYECTO (Estilo Corregido) ======== -->
+    <div id="create-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Crear Nuevo Proyecto</h2>
+                <button class="close-button" data-close-button>&times;</button>
+            </div>
+            <div class="modal-body">
+                <form  action="./research.html">
+                    <div class="form-group">
+                        <label for="project-title">Título del Proyecto</label>
+                        <input type="text" id="project-title" class="glass-input" placeholder="Ej: Vigilancia de Fondos para IA">
+                    </div>
+                    <div class="form-group">
+                        <label for="project-description">Descripción</label>
+                        <textarea id="project-description" class="glass-textarea" placeholder="Describe el objetivo principal de tu proyecto..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="project-keywords">Palabras Clave (separadas por coma)</label>
+                        <input type="text" id="project-keywords" class="glass-input" placeholder="IA, financiamiento, investigación...">
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-secondary" data-close-button>Cancelar</button>
+                        <button type="submit" class="btn btn-primary">Guardar Proyecto</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+        // SCRIPT CORREGIDO Y ROBUSTO
+        document.addEventListener('DOMContentLoaded', () => {
+            const openModalButtons = document.querySelectorAll('[data-modal-target]');
+            const closeModalButtons = document.querySelectorAll('[data-close-button]');
+            const overlay = document.querySelectorAll('.modal-overlay');
+
+            openModalButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const modal = document.querySelector(button.dataset.modalTarget);
+                    openModal(modal);
+                });
+            });
+
+            closeModalButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const modal = button.closest('.modal-overlay');
+                    closeModal(modal);
+                });
+            });
+
+            overlay.forEach(modal => {
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) {
+                        closeModal(modal);
+                    }
+                });
+            });
+
+            function openModal(modal) {
+                if (modal == null) return;
+                modal.classList.add('active');
+            }
+
+            function closeModal(modal) {
+                if (modal == null) return;
+                modal.classList.remove('active');
+            }
+        });
+    </script>
 </body>
 </html>
